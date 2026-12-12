@@ -52,12 +52,8 @@ public class Agent {
         conversation.addUserMessage(userMessage);
         publisher.publishEvent(new AgentEvent.TurnStarted(userMessage));
         for(int iteration = 1; iteration <= agentProperty.maxTurns(); iteration++ ) {
-            Prompt prompt = Prompt
-                    .builder()
-                    .messages(conversation.toPromptMessages())
-                    .chatOptions(toolOptions())
-                    .build();
-            AssistantMessage assistantMessage = chatModel.call(prompt).getResult().getOutput();
+
+            AssistantMessage assistantMessage = askModel();
             conversation.addAssistantMessage(assistantMessage);
             publisher.publishEvent(new AgentEvent.AgentSpoke(assistantMessage.getText()));
 
@@ -77,6 +73,14 @@ public class Agent {
         return "Достигнут предел в %d итераций — задача не завершена.".formatted(agentProperty.maxTurns());
     }
 
+    private AssistantMessage askModel(){
+        Prompt prompt = Prompt
+                .builder()
+                .messages(conversation.toPromptMessages())
+                .chatOptions(toolOptions())
+                .build();
+        return chatModel.call(prompt).getResult().getOutput();
+    }
     private ToolResponseMessage executeAll(AssistantMessage assistantMessage) {
         List<ToolResponseMessage.ToolResponse> toolResponses = new ArrayList<>();
         for(AssistantMessage.ToolCall toolCall : assistantMessage.getToolCalls()){
