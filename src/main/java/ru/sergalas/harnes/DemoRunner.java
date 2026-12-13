@@ -16,6 +16,6 @@ public class DemoRunner implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        System.out.println(agent.run("Прочитай build.gradle и скажи, какая версия Java указана в проекте. Ответь одним предложением"));
+        System.out.println(agent.run("Найди ToolRegistry где он находиться и за что отвечает"));
     }
 }

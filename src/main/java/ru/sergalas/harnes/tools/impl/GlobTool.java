@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
 import ru.sergalas.harnes.exception.WorkspaceViolationException;
+import ru.sergalas.harnes.tools.Ignored;
 import ru.sergalas.harnes.tools.Tool;
 import ru.sergalas.harnes.tools.ToolResult;
 import ru.sergalas.harnes.tools.WorkspaceGuard;
@@ -46,7 +47,7 @@ public class GlobTool implements Tool<GlobTool.Input> {
 
     @Override
     public Class<Input> inputType() {
-        return null;
+        return Input.class;
     }
 
     @Override
@@ -69,6 +70,7 @@ public class GlobTool implements Tool<GlobTool.Input> {
         List<Path> found;
         try (Stream<Path> walk = Files.walk(pathRoot)) {
             found = walk.filter(Files::isRegularFile)
+                    .filter(path -> !Ignored.contains(pathRoot, path))
                 .filter(path -> matcher.matches(pathRoot.relativize(path)))
                 .sorted(Comparator.comparing(GlobTool::updatedAt).reversed())
                     .limit(MAX_RESULTS + 1)
@@ -111,7 +113,7 @@ public class GlobTool implements Tool<GlobTool.Input> {
 
     @Override
     public  String renderToolUseMessage(Input input) {
-        return input.pattern() == null ? "" : input.pattern();
+        return input.pattern() == null ? tag() : tag() +" "+input.pattern();
     }
 
     public record Input (

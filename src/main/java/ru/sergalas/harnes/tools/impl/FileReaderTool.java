@@ -67,7 +67,8 @@ public class FileReaderTool<I> implements Tool<FileReaderTool.Input> {
 
     @Override
     public String renderToolUseMessage(Input input) {
-        return input.filePath();
+
+        return tag() + " " +input.filePath();
     }
 
     @Override
