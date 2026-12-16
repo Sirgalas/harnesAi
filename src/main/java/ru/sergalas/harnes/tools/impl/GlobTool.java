@@ -77,8 +77,12 @@ public class GlobTool implements Tool<GlobTool.Input> {
                     .toList();
 
         } catch (IOException e) {
-            return ToolResult.error("не удалось обойти папкуЖ %s'".formatted( e.getMessage()));
+            return ToolResult.error("не удалось обойти папку %s'".formatted( e.getMessage()));
         }
+        if(found.isEmpty()) {
+            return ToolResult.ok("ничего не найдено по шаблону " + input.pattern());
+        }
+
         StringBuilder out = new StringBuilder();
         found.stream().limit(MAX_RESULTS).forEach(path -> {
             out.append(workspaceGuard.relativize(path)).append('\n');

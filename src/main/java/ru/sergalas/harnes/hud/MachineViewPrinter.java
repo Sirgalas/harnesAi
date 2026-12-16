@@ -223,8 +223,8 @@ class MachineViewPrinter {
     private static String role(MessageType type) {
         return switch (type) {
             case SYSTEM -> "СИСТЕМА";
-            case USER -> "СОЗДАТЕЛЬ";
-            case ASSISTANT -> "T-800";
+            case USER -> "ЮЗЕР";
+            case ASSISTANT -> "АСИСТЕНТ";
             case TOOL -> "ИНСТРУМЕНТ";
         };
     }
