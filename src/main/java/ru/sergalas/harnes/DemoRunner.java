@@ -17,5 +17,6 @@ public class DemoRunner implements CommandLineRunner {
     @Override
     public void run(String... args) {
         System.out.println(agent.run("Найди ToolRegistry где он находиться и за что отвечает"));
+        System.out.println(agent.run("А кто слушает ToolCallFinished? Найди файл "));
     }
 }
