@@ -6,6 +6,7 @@ import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
 import ru.sergalas.harnes.exception.WorkspaceViolationException;
 import ru.sergalas.harnes.tools.Tool;
+import ru.sergalas.harnes.tools.ToolContext;
 import ru.sergalas.harnes.tools.ToolResult;
 import ru.sergalas.harnes.tools.WorkspaceGuard;
 
@@ -72,7 +73,7 @@ public class FileReaderTool<I> implements Tool<FileReaderTool.Input> {
     }
 
     @Override
-    public ToolResult call(Input input) {
+    public ToolResult call(Input input, ToolContext context) {
         Path pathToFile = null;
         try {
             pathToFile = workspaceGuard.resolve(input.filePath());
@@ -93,6 +94,9 @@ public class FileReaderTool<I> implements Tool<FileReaderTool.Input> {
         }catch (IOException e) {
           return ToolResult.error("File %s: %s".formatted(input.filePath(), e.getMessage()));
         }
+
+        context.readFileState().remember(pathToFile);
+
         if (lines.isEmpty()) {
             return ToolResult.ok("File %s is empty".formatted(input.filePath()));
         }

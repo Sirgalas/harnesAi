@@ -5,10 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
 import ru.sergalas.harnes.exception.WorkspaceViolationException;
-import ru.sergalas.harnes.tools.Ignored;
-import ru.sergalas.harnes.tools.Tool;
-import ru.sergalas.harnes.tools.ToolResult;
-import ru.sergalas.harnes.tools.WorkspaceGuard;
+import ru.sergalas.harnes.tools.*;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -51,7 +48,7 @@ public class GlobTool implements Tool<GlobTool.Input> {
     }
 
     @Override
-    public ToolResult call(Input input) {
+    public ToolResult call(Input input, ToolContext context) {
         if(input.pattern() == null || input.pattern().isBlank()) {
             return ToolResult.error("Не указан шаблон поиска");
         }

@@ -5,10 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
 import ru.sergalas.harnes.exception.WorkspaceViolationException;
-import ru.sergalas.harnes.tools.Ignored;
-import ru.sergalas.harnes.tools.Tool;
-import ru.sergalas.harnes.tools.ToolResult;
-import ru.sergalas.harnes.tools.WorkspaceGuard;
+import ru.sergalas.harnes.tools.*;
 
 import java.io.IOException;
 import java.nio.charset.MalformedInputException;
@@ -62,7 +59,7 @@ public class GrepTool implements Tool<GrepTool.Input> {
     }
 
     @Override
-    public ToolResult call(Input input) {
+    public ToolResult call(Input input, ToolContext  context) {
         if(input.pattern() == null || input.pattern().isEmpty()) {
             return ToolResult.error("не указан шаблон поискаЖ заполни поле pattern - например \"@Test\" или \"class .*Tool\"");
         }

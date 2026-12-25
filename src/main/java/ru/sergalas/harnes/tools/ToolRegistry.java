@@ -22,9 +22,10 @@ public class ToolRegistry {
     private final Map<String, Tool<?>>  toolsByName = new LinkedHashMap<>();
     private final ApplicationEventPublisher publisher;
     private final JsonHelper jsonHelper = new JsonHelper();
+    private final ToolContext context;
 
-    public ToolRegistry(List<Tool<?>> tools, ApplicationEventPublisher publisher) {
-        this.publisher = publisher;
+    public ToolRegistry(List<Tool<?>> tools, ApplicationEventPublisher publisher, FileStateCache readFileState) {
+
         for (Tool<?> tool : tools) {
             Tool<?> clash = toolsByName.put(tool.name(), tool);
             if (clash != null) {
@@ -34,6 +35,8 @@ public class ToolRegistry {
 
             }
         }
+        this.publisher = publisher;
+        this.context = new ToolContext(readFileState);
     }
 
     public List<Tool<?>> tools() {
@@ -79,7 +82,7 @@ public class ToolRegistry {
             return ToolResult.error("не разобрать аргументы %s: %s".formatted(tool.name(), e.getMessage()));
         }
         try {
-            return tool.call(input);
+            return tool.call(input, context);
         } catch (Exception e) {
             return ToolResult.error("%s упал: %s".formatted(tool.name(), e));
         }
