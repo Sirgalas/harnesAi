@@ -61,6 +61,9 @@ public class GlobTool implements Tool<GlobTool.Input> {
         } catch (WorkspaceViolationException exception) {
             return ToolResult.error(exception.getMessage());
         }
+        if(!Files.isDirectory(pathRoot)) {
+            return ToolResult.error("Папка не найдена" + input.path());
+        }
         PathMatcher matcher;
         try {
             matcher = matcherFor(input.pattern());

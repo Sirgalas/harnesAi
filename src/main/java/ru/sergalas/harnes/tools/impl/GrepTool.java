@@ -107,7 +107,7 @@ public class GrepTool implements Tool<GrepTool.Input> {
         int shown = 0;
         for (Path file : files) {
             List<String> lines = lines(file);
-            for (int i = 0; i < lines.size(); i++) {
+            for (int i = 0; i < lines.size() && shown < MAX_MATCHES; i++) {
                 if(regexp.matcher(lines.get(i)).find()) {
                     out.append("%s:%d:%s%n".formatted(workspaceGuard.relativize(file), i + 1, lines.get(i).strip()));
                     shown++;
