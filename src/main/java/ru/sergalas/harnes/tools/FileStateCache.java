@@ -28,18 +28,15 @@ public class FileStateCache {
         }
     }
 
-    private @Nullable  FileState get(Path file) {
+    public @Nullable  FileState get(Path file) {
         return states.get(file.normalize());
     }
 
-    private @Nullable String whyCannotWrite(Path file) {
+    public @Nullable String whyCannotWrite(Path file) {
         if(!Files.exists(file)) {
             return null;
         }
         FileState known = get(file);
-        if(known != null) {
-            return known.content;
-        }
         if (known == null) {
             return "файл не был прочитан. Прочитай его инструментом Read и повтори правку";
         }
