@@ -26,7 +26,19 @@ public final class TargetPractice {
      * @param sourcePath путь к java-файлу от корня проекта, через прямые слэши
      * @return имя пакета через точки
      */
-    public static String packageOf(String sourcePath) {
-        return sourcePath.substring(sourcePath.lastIndexOf('/') + 1, sourcePath.length() - 4);
+    public static SourceLocation packageOf(String sourcePath) {
+        if (sourcePath == null || !sourcePath.startsWith("src/main/java")) {
+            throw new IllegalArgumentException("Путь должен начинаться с 'src/main/java'");
+        }
+
+        int index = sourcePath.lastIndexOf("/java");
+        if (index < 0) {
+            throw new IllegalArgumentException("Неверный путь: " + sourcePath);
+        }
+
+        String packagePart = sourcePath.substring(index + 6); // после "/java"
+        String className = sourcePath.substring(sourcePath.lastIndexOf('/') + 1, sourcePath.length() - 4); // имя класса без ".java"
+        
+        return new SourceLocation(packagePart.replace("/", "."), className);
     }
 }
