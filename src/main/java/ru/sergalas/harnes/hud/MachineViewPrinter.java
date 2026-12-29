@@ -39,11 +39,11 @@ class MachineViewPrinter {
     private static final String BLANK = "";
 
     private static final String HEADER =
-            Ansi.bold(Ansi.brightGreen("CYBERDYNE SYSTEMS   SERIES T-800   BOOT SEQUENCE"));
+            Ansi.bold(Ansi.brightGreen("Harnes система"));
 
-    private static final String MISSION = Ansi.dim("MISSION: ждёт постановки задачи");
+    private static final String MISSION = Ansi.dim(" ждёт постановки задачи");
 
-    private static final String CONTEXT_FOOTER = Ansi.dim("  └─ ПЕРЕДАНО В НЕЙРОПРОЦЕССОР");
+    private static final String CONTEXT_FOOTER = Ansi.dim("  └─ Передано в модель");
 
     /** Колонка, до которой тянутся точки в boot-логе. */
     private static final int LABEL_WIDTH = 26;
@@ -77,7 +77,7 @@ class MachineViewPrinter {
     }
 
     void showOrder(String userInput) {
-        print(Ansi.green("> ПОЛУЧЕН ПРИКАЗ: ") + userInput);
+        print(Ansi.green("> Получена инструкция: ") + userInput);
     }
 
     /**
@@ -86,7 +86,7 @@ class MachineViewPrinter {
      * «ЦЕЛЬ ОБНАРУЖЕНА» это уже наша метафора.
      */
     void showToolCallStarted(String target) {
-        print(Ansi.green("> ЦЕЛЬ ОБНАРУЖЕНА: ") + target + Ansi.green(" — ЗАХВАТ"));
+        print(Ansi.green("> Цель обнаружена: ") + target );
     }
 
     /**
@@ -99,16 +99,16 @@ class MachineViewPrinter {
      */
     void showToolCallFinished(boolean error, String preview, Duration duration) {
         if (error) {
-            print(Ansi.bold(Ansi.red("> ПРОМАХ: ")) + preview);
+            print(Ansi.bold(Ansi.red("> не получилось: ")) + preview);
             return;
         }
-        String head = "> АНАЛИЗ ЗАВЕРШЁН · " + duration.toMillis() + " мс";
+        String head = "> анализ закончен · " + duration.toMillis() + " мс";
         if (preview.isBlank()) {
             print(Ansi.dim(head));
             return;
         }
         List<String> block = new ArrayList<>();
-        block.add(Ansi.dim(head + " · В НЕЙРОПРОЦЕССОР:"));
+        block.add(Ansi.dim(head + " · В модель:"));
         preview.lines().forEach(line -> block.add(rail(line)));
         print(block);
     }
@@ -138,9 +138,9 @@ class MachineViewPrinter {
         List<String> panel = new ArrayList<>();
 
         panel.add(contextHead(prompt, tokens));
-        panel.add(section("СИСТЕМНЫЙ ПРОМПТ"));
+        panel.add(section("Системный промт"));
         panel.addAll(systemPromptLines(prompt));
-        panel.add(section("ИСТОРИЯ СООБЩЕНИЙ") + Ansi.dim(" · в хронологическом порядке"));
+        panel.add(section("История") + Ansi.dim(" · в хронологическом порядке"));
         panel.addAll(historyLines(prompt));
         panel.add(CONTEXT_FOOTER);
 
@@ -157,7 +157,7 @@ class MachineViewPrinter {
     }
 
     private String contextHead(List<Message> prompt, int tokens) {
-        return Ansi.dim("  ┌─ КОНТЕКСТ ХОДА · сообщений: %d · токенов: ~%d".formatted(prompt.size(), tokens));
+        return Ansi.dim("  ┌─ Контекст хода · сообщений: %d · токенов: ~%d".formatted(prompt.size(), tokens));
     }
 
     private String section(String title) {
@@ -222,10 +222,10 @@ class MachineViewPrinter {
      */
     private static String role(MessageType type) {
         return switch (type) {
-            case SYSTEM -> "СИСТЕМА";
-            case USER -> "ЮЗЕР";
-            case ASSISTANT -> "АСИСТЕНТ";
-            case TOOL -> "ИНСТРУМЕНТ";
+            case SYSTEM -> "Система";
+            case USER -> "Пользователь";
+            case ASSISTANT -> "Ассистент";
+            case TOOL -> "Инструмент";
         };
     }
 
