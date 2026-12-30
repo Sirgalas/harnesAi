@@ -5,6 +5,8 @@ import org.springframework.stereotype.Component;
 import ru.sergalas.harnes.agent.AgentProperty;
 import ru.sergalas.harnes.tools.ToolRegistry;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
@@ -13,6 +15,21 @@ public class SystemPromptBuilder {
 
     private final ToolRegistry toolRegistry;
     private final AgentProperty agentProperties;
+
+    public String build(List<String> dynamicContext) {
+        ArrayList<String> sections = new ArrayList<>();
+        sections.add(identity());
+        sections.add(doingTasks());
+        sections.add(actionsWithCare());
+        sections.add(usingYourTools());
+        sections.add(toneAndStyle());
+        if(agentProperties.personalityEnable()) {
+            sections.add(personality());
+        }
+        sections.addAll(dynamicContext);
+
+        return String.join("\n\n", sections);
+    }
 
     private  String  identity() {
         return """

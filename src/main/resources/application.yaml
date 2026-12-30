@@ -20,6 +20,7 @@ harness:
   agent:
     max-turns: 20
     workspace-root: .
+    personality-enable: true
 logging:
   level:
     root: WARN

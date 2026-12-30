@@ -9,6 +9,7 @@ import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.model.tool.ToolCallingChatOptions;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
+import ru.sergalas.harnes.context.ContextManager;
 import ru.sergalas.harnes.event.AgentEvent;
 import ru.sergalas.harnes.tools.ToolAdapter;
 import ru.sergalas.harnes.tools.ToolRegistry;
@@ -19,22 +20,28 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-@RequiredArgsConstructor
+
 @Service
 public class Agent {
 
-    private static final String SYSTEM_PROMPT = """
-           — Чтобы найти файлы по имени, используйте Glob, а для поиска по содержимому — Grep. — Перед редактированием файла прочтите его. Редактирование меняет конкретный текст, а запись — весь файл целиком. — Если нужно изучить код, который не представлен в контексте, примените Grep для поиска нужного места, а затем прочитайте только необходимую часть.
-                Отвечай кратко.
-        """;
+
     private final ApplicationEventPublisher publisher;
-    private Conversation conversation = new Conversation(SYSTEM_PROMPT);
     private final ChatModel chatModel;
     private final ToolRegistry toolRegistry;
     private final ToolAdapter toolAdapter;
     private final AgentProperty agentProperty;
+    private final ContextManager contextManager;
+    private final Conversation conversation;
 
-
+    public Agent(ApplicationEventPublisher publisher, ChatModel chatModel, ToolRegistry toolRegistry, ToolAdapter toolAdapter, AgentProperty agentProperty, ContextManager contextManager) {
+        this.publisher = publisher;
+        this.chatModel = chatModel;
+        this.toolRegistry = toolRegistry;
+        this.toolAdapter = toolAdapter;
+        this.agentProperty = agentProperty;
+        this.contextManager = contextManager;
+        this.conversation = new Conversation(contextManager.systemPrompt());;
+    }
 
     public Conversation getConversation() {
         return conversation;

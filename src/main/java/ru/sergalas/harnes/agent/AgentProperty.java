@@ -7,7 +7,8 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 @ConfigurationProperties("harness.agent")
 public record AgentProperty(
         @DefaultValue("20") int maxTurns,
-        @DefaultValue("." ) String workspaceRoot
+        @DefaultValue("." ) String workspaceRoot,
+        @DefaultValue("true") boolean personalityEnable
 ) {
     public AgentProperty {
         if (maxTurns < 1) {
